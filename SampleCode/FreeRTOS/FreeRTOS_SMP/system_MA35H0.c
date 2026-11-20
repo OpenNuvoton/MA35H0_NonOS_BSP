@@ -92,7 +92,7 @@ void SystemInit1 (void)
 	EL0_SetCounterFrequency(GTIM_Clock);
 
 	/* Enable MMU */
-	ma35h0_mmu_init();
+	ma35h0_mmu_init_secondary();
 
 	/* Distributor already initial by core 0 */
 	GIC_CPUInterfaceInit();

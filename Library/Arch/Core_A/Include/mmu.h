@@ -176,4 +176,6 @@ void mmu_enable(void);
 void mmu_disable(void);
 /* Initialize MMU registers and page table memory region for ma35h0 */
 void ma35h0_mmu_init(void);
+void mmu_init_secondary(void);
+void ma35h0_mmu_init_secondary(void);
 #endif /* __ARCH_ARM64_MMU_H__ */
