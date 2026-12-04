@@ -55,7 +55,7 @@ uint32_t I2C_Open(I2C_T *i2c, uint32_t u32BusClock)
   *
   * @param[in]  i2c         Specify I2C port
   *
-  * @details    Reset I2C Controller and disable specify I2C port.
+  * @details    Reset the selected I2C0, I2C4 or I2C5 controller and disable it.
     *
   */
 
@@ -69,13 +69,13 @@ void I2C_Close(I2C_T *i2c)
     }
     else if(i2c == (I2C_T *)I2C4)
     {
-        SYS->IPRST1 |= SYS_IPRST3_I2C4RST_Pos;
-        SYS->IPRST1 &= ~SYS_IPRST3_I2C4RST_Pos;
+        SYS->IPRST3 |= SYS_IPRST3_I2C4RST_Msk;
+        SYS->IPRST3 &= ~SYS_IPRST3_I2C4RST_Msk;
     }
     else if(i2c == (I2C_T *)I2C5)
     {
-        SYS->IPRST1 |= SYS_IPRST3_I2C5RST_Pos;
-        SYS->IPRST1 &= ~SYS_IPRST3_I2C5RST_Pos;
+        SYS->IPRST3 |= SYS_IPRST3_I2C5RST_Msk;
+        SYS->IPRST3 &= ~SYS_IPRST3_I2C5RST_Msk;
     }
 
     /* Disable I2C */
